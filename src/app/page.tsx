@@ -1,0 +1,33 @@
+"use client";
+
+import { useState } from "react";
+import { Card } from "@/src/components/ui/card";
+
+export default function HomePage() {
+  const [bgColor, setBgColor] = useState("bg-white");
+
+  const colors = [
+    { name: "Black", bg: "bg-black" },
+    { name: "Pink", bg: "bg-pink-400" },
+    { name: "Grass Green", bg: "bg-green-500" },
+    { name: "Sky Blue", bg: "bg-sky-400" },
+  ];
+
+  return (
+    <div
+      className={`min-h-screen ${bgColor} flex items-center justify-center transition-colors duration-300`}
+    >
+      <div className="grid grid-cols-2 gap-4 p-4">
+        {colors.map((color) => (
+          <Card
+            key={color.name}
+            onClick={() => setBgColor(color.bg)}
+            className={`h-24 w-32 cursor-pointer ${color.bg} flex items-center justify-center text-white font-medium shadow-lg hover:scale-105 transition`}
+          >
+            {color.name}
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}

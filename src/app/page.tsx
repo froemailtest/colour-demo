@@ -52,8 +52,8 @@ export default function HomePage() {
     >
       {/* Heading at Top */}
       <div className="pt-6 text-center">
-        <h1 className="text-2xl font-semibold text-white">
-          Welcome Hello
+        <h1 className="text-2xl font-semibold text-red-600">
+          Click any colour to change the background
         </h1>
         
       </div>
